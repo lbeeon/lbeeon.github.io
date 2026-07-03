@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google-site-verification" content="DO6HwXBJYLMshS5hdoeLMzR1eLA51c8y7e6dW44xYWo">
+  <title>lbeeon</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #1a1a1a;
+      color: #e0e0e0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 24px;
+    }
+    .bio {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+    .bio h1 {
+      font-size: 28px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .bio p {
+      font-size: 15px;
+      color: #555;
+    }
+    .projects {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+      max-width: 480px;
+      margin-bottom: 48px;
+    }
+    .project {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: #222;
+      border: 1px solid #2a2a2a;
+      border-radius: 10px;
+      padding: 14px 18px;
+      text-decoration: none;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .project:hover {
+      background: #272727;
+      border-color: #3a3a3a;
+    }
+    .project img {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+    .project-info { flex: 1; }
+    .project-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: #e0e0e0;
+      margin-bottom: 2px;
+    }
+    .project-desc {
+      font-size: 12px;
+      color: #555;
+    }
+    .project-badge {
+      font-size: 10px;
+      color: #888;
+      background: #2a2a2a;
+      border: 1px solid #333;
+      padding: 2px 8px;
+      border-radius: 20px;
+      flex-shrink: 0;
+    }
+    .links {
+      display: flex;
+      gap: 20px;
+      font-size: 13px;
+    }
+    .links a {
+      color: #444;
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .links a:hover { color: #888; }
+  </style>
+</head>
+<body>
+
+  <div class="bio">
+    <h1>lbeeon</h1>
+    <p>Building small tools that stay out of your way.</p>
+  </div>
+
+  <div class="projects">
+    <a class="project" href="https://chromewebstore.google.com/detail/not-login/dnebaaknbmjhbnjdpjhlonfkekblbkni" target="_blank">
+      <img src="https://lbeeon.github.io/not-login/icon.png" alt="Not Login">
+      <div class="project-info">
+        <div class="project-name">Not Login</div>
+        <div class="project-desc">Store Wi-Fi passwords, bank PINs & API keys in your Google Sheet</div>
+      </div>
+      <span class="project-badge">Chrome</span>
+    </a>
+
+    <a class="project" href="https://github.com/lbeeon/591-house-helper" target="_blank">
+      <div class="project-info">
+        <div class="project-name">591 House Helper</div>
+        <div class="project-desc">Better browsing experience for 591.com.tw</div>
+      </div>
+      <span class="project-badge">Chrome</span>
+    </a>
+  </div>
+
+  <div class="links">
+    <a href="https://github.com/lbeeon" target="_blank">GitHub</a>
+    <a href="https://ko-fi.com/lbeeon" target="_blank">Ko-fi ☕</a>
+  </div>
+
+</body>
+</html>
