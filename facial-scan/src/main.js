@@ -31,6 +31,7 @@ const ctx = canvas.getContext("2d", { willReadFrequently: true });
 const statusEl = document.getElementById("status");
 const btnCamera = document.getElementById("btn-camera");
 const fileInput = document.getElementById("file-input");
+const btnScreenshot = document.getElementById("btn-screenshot");
 const btnDebug = document.getElementById("btn-debug");
 const metricSelector = document.getElementById("metric-selector");
 const activeMetricTitle = document.getElementById("active-metric-title");
@@ -52,8 +53,15 @@ if (new URLSearchParams(location.search).has("debug")) {
 
 init();
 
-btnCamera.addEventListener("click", startCamera);
+btnCamera.addEventListener("click", () => {
+  if (video.srcObject) {
+    stopLoop(); // 使用者手動關閉相機：停止串流，畫面保留最後一次分析結果
+  } else {
+    startCamera();
+  }
+});
 fileInput.addEventListener("change", handleFileUpload);
+btnScreenshot.addEventListener("click", downloadScreenshot);
 btnDebug.addEventListener("click", () => {
   debugPoints = !debugPoints;
   btnDebug.textContent = `顯示關鍵點：${debugPoints ? "開" : "關"}`;
@@ -113,6 +121,7 @@ async function startCamera() {
     canvas.height = video.videoHeight;
 
     statusEl.textContent = "";
+    btnCamera.textContent = "關閉相機";
     loopVideo();
   } catch (err) {
     console.error(err);
@@ -137,6 +146,7 @@ function stopLoop() {
     video.srcObject.getTracks().forEach((track) => track.stop());
     video.srcObject = null;
   }
+  btnCamera.textContent = "開啟相機";
 }
 
 async function handleFileUpload(event) {
@@ -166,6 +176,7 @@ async function handleFileUpload(event) {
 function analyze(source, result) {
   if (!result?.faceLandmarks?.length) {
     lastFrame = null;
+    btnScreenshot.disabled = true;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.drawImage(source, 0, 0, canvas.width, canvas.height);
     statusEl.textContent = "未偵測到臉部，請正對鏡頭、確保光線充足";
@@ -199,6 +210,7 @@ function analyze(source, result) {
   const pigmentation = detectPigmentation(ctx, regions);
 
   lastFrame = { frameSnapshot, landmarks, regions, metricScores, blemishes, pigmentation };
+  btnScreenshot.disabled = false;
   drawFrame();
 
   const recommendations = buildRecommendations({
@@ -225,6 +237,17 @@ function drawFrame() {
   updatePigmentationSummary(pigmentation);
 
   if (debugPoints) drawLandmarkDots(landmarks);
+}
+
+// 下載目前畫布內容（含熱力圖／標記）為 PNG，跟「關閉相機凍結畫面」看到的內容完全一致，
+// 差別在於這個會真的存成檔案，而不是只停留在分頁裡、重新整理就消失。
+function downloadScreenshot() {
+  if (!lastFrame) return;
+  const link = document.createElement("a");
+  const timestamp = new Date().toISOString().replace(/[:.]/g, "-");
+  link.download = `skin-scan-${timestamp}.png`;
+  link.href = canvas.toDataURL("image/png");
+  link.click();
 }
 
 function drawLandmarkDots(landmarks) {
