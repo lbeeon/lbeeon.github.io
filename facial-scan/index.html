@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>膚況偵測 Prototype</title>
+<link rel="icon" href="./icon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header>
+    <h1>膚況偵測 Prototype</h1>
+    <p class="disclaimer">僅供參考，非醫療診斷。分析結果受光線、膚色與攝影機品質影響。</p>
+  </header>
+
+  <main>
+    <div class="stage">
+      <video id="video" playsinline autoplay muted></video>
+      <canvas id="overlay"></canvas>
+      <div id="status" class="status">載入模型中…</div>
+    </div>
+
+    <div class="controls">
+      <button id="btn-camera" disabled>開啟相機</button>
+      <label class="upload-btn">
+        上傳照片
+        <input id="file-input" type="file" accept="image/*" hidden disabled />
+      </label>
+      <button id="btn-debug" class="secondary dev-only">顯示關鍵點：關</button>
+    </div>
+
+    <div class="metric-selector" id="metric-selector">
+      <button class="metric-btn active" data-metric="oiliness">出油</button>
+      <button class="metric-btn" data-metric="texture">紋理</button>
+      <button class="metric-btn" data-metric="pore">毛孔</button>
+    </div>
+
+    <div class="scores-heading">
+      <h2 id="active-metric-title">出油分布</h2>
+    </div>
+
+    <div class="scores" id="scores">
+      <div class="score-row" data-region="forehead">
+        <span class="label">額頭</span>
+        <div class="bar"><div class="fill"></div></div>
+        <span class="value">--</span>
+      </div>
+      <div class="score-row" data-region="leftCheek">
+        <span class="label">左臉頰</span>
+        <div class="bar"><div class="fill"></div></div>
+        <span class="value">--</span>
+      </div>
+      <div class="score-row" data-region="rightCheek">
+        <span class="label">右臉頰</span>
+        <div class="bar"><div class="fill"></div></div>
+        <span class="value">--</span>
+      </div>
+      <div class="score-row" data-region="nose">
+        <span class="label">鼻子</span>
+        <div class="bar"><div class="fill"></div></div>
+        <span class="value">--</span>
+      </div>
+      <div class="score-row" data-region="chin">
+        <span class="label">下巴</span>
+        <div class="bar"><div class="fill"></div></div>
+        <span class="value">--</span>
+      </div>
+    </div>
+
+    <div class="blemish-summary" id="blemish-summary">
+      <span class="label">痘痘／紅疹（紅圈）</span>
+      <span class="value" id="blemish-count">--</span>
+    </div>
+
+    <div class="blemish-summary" id="pigmentation-summary">
+      <span class="label">色素沉澱（棕圈）</span>
+      <span class="value" id="pigmentation-count">--</span>
+    </div>
+
+    <p class="hint">上方按鈕可切換熱力圖指標：綠色（正常）→ 黃色 → 紅色（明顯）。紅圈＝疑似痘痘／紅疹，棕圈＝疑似色素沉澱，兩者不受指標切換影響、持續顯示。</p>
+
+    <section class="recommend">
+      <h2>保養建議（示範版・成分導向）</h2>
+      <div id="recommend-list" class="recommend-list"></div>
+      <p class="disclaimer">建議內容為規則式示範，非皮膚科診斷或處方，實際保養品選擇請依個人膚況與醫師／藥師建議調整。</p>
+    </section>
+  </main>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
